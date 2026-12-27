@@ -1,0 +1,96 @@
+# PiQuest — репутация за достижения (интеграция с PiSocialCredit).
+# Плагин PiSocialCredit при этом не меняется.
+
+settings:
+  # Сколько кредита начислять за одно достижение.
+  amount-per-quest: 1
+
+  # Не начислять повторно за уже засчитанное достижение.
+  # Защита живёт в data.yml рядом с этим конфигом.
+  one-time: true
+
+  # Корневые достижения (minecraft:story/root и т.п.) невидимы игроку
+  # и выдаются пачками — по умолчанию пропускаем.
+  ignore-roots: true
+
+  # Пропускать достижения, у которых display.hidden: true.
+  ignore-hidden: true
+
+  # Реагировать ли на выдачу отдельного критерия
+  # (например /advancement grant). Иначе — только на полное достижение.
+  grant-on-criterion: false
+
+  # Писать data.yml сразу после каждого начисления.
+  # false — сохранять только при выключении плагина,
+  # тогда после краша часть достижений можно засчитать повторно.
+  autosave: true
+
+announce:
+  # Сообщение в чат самому игроку.
+  chat: true
+
+  # Рассылка всем в чат, кроме самого игрока.
+  broadcast: false
+
+  # Короткое сообщение в action bar.
+  actionbar: false
+
+  # Звук при начислении. Пусто или "none" — выключить.
+  # Принимаются и ключи (entity.player.levelup),
+  # и старые имена констант (ENTITY_PLAYER_LEVELUP).
+  sound: entity.player.levelup
+
+socialcredit:
+  # Имя плагина-поставщика репутации — как в его plugin.yml.
+  plugin: PiSocialCredit
+
+filters:
+  # Разблокировки рецептов (minecraft:recipes/*) — их около 500, и это
+  # НЕ ачивки. За первую добычу камня Minecraft открывает сразу ~16
+  # рецептов, и без этой настройки пришлёт +16 репутации вместо +1.
+  ignore-recipes: true
+
+  # Достижения, за которые кредит НЕ начисляется.
+  # Поддерживается маска *, например "minecraft:nether/*".
+  excluded:
+    - "minecraft:husband_brother/summon_eye"
+    - "minecraft:nether/all_potions"
+    - "minecraft:end/kill_dragon"
+    - "minecraft:adventure/kill_all_mobs"
+
+  # Если список не пустой, кредит начисляется ТОЛЬКО за эти достижения.
+  # Пустой список = белый список выключен.
+  included: []
+
+messages:
+  prefix: "&8[&6PiQuest&8] &r"
+  no-permission: "&cУ вас нет прав."
+  no-credit-plugin: "&cПлагин репутации недоступен, начисление не сработало."
+
+  quest-complete: "&aДостижение &e{quest}&a получено! &7+&e{amount} &7кредита &8(&7сейчас: &e{credit}&8)"
+  quest-broadcast: "&e{player} &7получает достижение &e{quest} &8(&7+&e{amount}&8)"
+  quest-actionbar: "&a+&e{amount} &7кредита за &e{quest}"
+
+  usage: "&cИспользование: /piq <help|status|list|add|reset|reload>"
+  help:
+    - "&6PiQuest &7— репутация за достижения"
+    - "&7/piq status &8— &7сколько достижений засчитано"
+    - "&7/piq list [ник] &8— &7список засчитанных достижений"
+    - "&7/piq menu &8— &7меню достижений с условиями и статусом"
+    - "&7/piq add <ник> <достижение> &8— &7засчитать вручную"
+    - "&7/piq reset <ник> &8— &7сбросить счётчик достижений"
+    - "&7/piq reload &8— &7перезагрузить конфиг"
+  status-self: "&7Достижений засчитано: &e{count}&7. Кредит: &e{credit}"
+  status-other: "&7Достижений у игрока &e{player}&7: &e{count}&7. Кредит: &e{credit}"
+  players-only: "&cКоманда доступна только игроку."
+  list-header: "&6Достижения игрока &e{player}&6: &e{count}"
+  list-entry: "&8- &f{quest} &8(&7{key}&8)"
+  list-empty: "&7Достижений нет."
+  list-limit: "&8...и ещё &e{rest}&8. Показаны первые &e{limit}&8."
+  unknown-player: "&cИгрок не найден."
+  unknown-quest: "&cДостижение &e{quest}&c не найдено."
+  filtered-quest: "&eДостижение &f{quest} &eисключено фильтром."
+  already: "&eДостижение &f{quest} &eуже засчитано."
+  added: "&aЗасчитано &e{quest} &aигроку &e{player}&a. Кредит: &e{credit}"
+  reset-done: "&aСчётчик достижений игрока &e{player}&a сброшен &8(&e{count}&8)"
+  reloaded: "&aКонфиг перезагружен."

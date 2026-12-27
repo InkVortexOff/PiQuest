@@ -1,0 +1,29 @@
+name: PiQuest
+version: 1.3.0
+main: pi6.f1xal.ru.PiQuest
+api-version: '26.2'
+author: f1xal
+description: Даёт репутацию (PiSocialCredit) за достижения
+# PiQuest напрямую вызывает PiSocialCredit через dependency (provided).
+depend:
+  - PiLib
+  - PiSocialCredit
+commands:
+  piq:
+    description: PiQuest — достижения и начисление репутации
+    usage: /piq <help|status|list|menu|add|reset|reload>
+    aliases:
+      - piquest
+      - quests
+permissions:
+  piquest.use:
+    description: /piq status, /piq list
+    default: true
+  piquest.grant:
+    description: /piq add — ручное начисление квеста игроку
+    default: op
+  piquest.admin:
+    description: /piq reset, /piq reload — полный доступ
+    default: op
+    children:
+      piquest.grant: true
